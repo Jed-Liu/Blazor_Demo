@@ -1,0 +1,90 @@
+@page "/login"
+@using System.ComponentModel.DataAnnotations
+
+<style>
+    .center-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #eef2f7;
+    }
+
+    .login-form {
+        width: 320px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #fff;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 4px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-submit:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+<div class="center-container">
+    <EditForm Model="@Model" OnValidSubmit="@Submit" class="login-form" FormName="Smth">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <label>
+            Username:
+            <InputText @bind-Value="Model.UserName" class="form-control" />
+            <ValidationMessage For="@(() => Model.UserName)" />
+        </label>
+
+        <label>
+            Password:
+            <InputText @bind-Value="Model.Password" type="password" class="form-control" />
+            <ValidationMessage For="@(() => Model.Password)" />
+        </label>
+
+        <button type="submit" class="btn-submit">Login</button>
+    </EditForm>
+</div>
+
+@code {
+    private LoginModel Model = new LoginModel();
+
+    private void Submit()
+    {
+        // This only runs if validation passes
+        Console.WriteLine($"Logging in with: {Model.UserName} / {Model.Password}");
+    }
+
+    public class LoginModel
+    {
+        [Required(ErrorMessage = "Username is required")]
+        public string UserName { get; set; }
+
+        [Required(ErrorMessage = "Password is required")]
+        public string Password { get; set; }
+    }
+}
